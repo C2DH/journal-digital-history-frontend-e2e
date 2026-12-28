@@ -75,6 +75,7 @@ export const abstractExample26Authors = {
 };
 
 export const wrongEmail = "notsamemail@example.com";
+export const repeatingOrcidURl = "https://orcid.org/0000-0000-0000-0000";
 
 export const abstractFromBackEndExample = {
   callpaper: null,

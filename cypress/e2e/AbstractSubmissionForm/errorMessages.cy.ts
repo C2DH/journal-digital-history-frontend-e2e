@@ -1,4 +1,8 @@
-import { abstractExample, wrongEmail } from "../../support/fixtures/data";
+import {
+  abstractExample,
+  repeatingOrcidURl,
+  wrongEmail,
+} from "../../support/fixtures/data";
 import {
   getAddItemButton,
   getCheckboxById,
@@ -65,6 +69,22 @@ describe("[AbstractSubmissionForm] Error messages", () => {
       getErrorMessageByIdAndField("authors", "confirmEmail", 1).should(
         "contain",
         "Email addresses do not match",
+      );
+    });
+
+    it("should display an error message for two authors with same ORCID", () => {
+      getInput("authors", "orcidUrl", 1).clear();
+      getInput("authors", "orcidUrl", 1).type(repeatingOrcidURl);
+
+      getErrorMessageByIdAndField("authors", "orcidUrl", 0).should("exist");
+      getErrorMessageByIdAndField("authors", "orcidUrl", 0).should(
+        "contain",
+        "Each author should have their own ORCID.",
+      );
+      getErrorMessageByIdAndField("authors", "orcidUrl", 1).should("exist");
+      getErrorMessageByIdAndField("authors", "orcidUrl", 1).should(
+        "contain",
+        "Each author should have their own ORCID.",
       );
     });
   });
