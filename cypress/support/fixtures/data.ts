@@ -42,9 +42,25 @@ export const abstractExample = {
   termsAccepted: true,
 };
 
-export const abstractWithElevenAuthorsExample = {
+export const abstractExampleElevenAuthors = {
   ...abstractExample,
   authors: Array.from({ length: 11 }, (_, i) => ({
+    firstname: `Author${i + 1}`,
+    lastname: "Doe",
+    affiliation: "University of Test",
+    email: `author${i + 1}@example.com`,
+    orcidUrl: `https://orcid.org/0000-0000-0000-${String(i + 1).padStart(4, "0")}`,
+    githubId: `author${i + 1}`,
+    blueskyId: `author-${i + 1}`,
+    facebookId: `author${i + 1}`,
+    linkedinId: `author-${i + 1}`,
+    primaryContact: i === 0,
+  })),
+};
+
+export const abstractExample26Authors = {
+  ...abstractExample,
+  authors: Array.from({ length: 25 }, (_, i) => ({
     firstname: `Author${i + 1}`,
     lastname: "Doe",
     affiliation: "University of Test",
@@ -101,10 +117,26 @@ export const abstractFromBackEndExample = {
   altcha: "fake altcha response",
 };
 
-export const abstractFromBackEndWithElevenAuthorsExample = {
+export const abstractFromBackEndExampleElevenAuthors = {
   ...abstractFromBackEndExample,
   callpaper: null,
   authors: Array.from({ length: 11 }, (_, i) => ({
+    firstname: `Author${i + 1}`,
+    lastname: "Doe",
+    affiliation: "University of Test",
+    email: `author${i + 1}@example.com`,
+    orcid: `https://orcid.org/0000-0000-0000-${String(i + 1).padStart(4, "0")}`,
+    github_id: `author${i + 1}`,
+    bluesky_id: `author-${i + 1}`,
+    facebook_id: `author${i + 1}`,
+    linkedin_idd: `author-${i + 1}`,
+  })),
+};
+
+export const abstractFromBackEndExample26Authors = {
+  ...abstractFromBackEndExample,
+  callpaper: null,
+  authors: Array.from({ length: 26 }, (_, i) => ({
     firstname: `Author${i + 1}`,
     lastname: "Doe",
     affiliation: "University of Test",
