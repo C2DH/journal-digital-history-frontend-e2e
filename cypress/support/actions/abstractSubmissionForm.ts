@@ -25,15 +25,14 @@ export const interceptCallForPapers = () => {
   }).as("getCallforPaper");
 };
 
-export const fillAbstractSubmissionForm = (abstractExample: Abstract) => {
+export const fillAbstractSubmissionForm = (abstract: Abstract) => {
   getSelect("callForPapers").click();
-  getSelect(`callForPapers-${abstractExample.callForPapers}`).click();
+  getSelect(`callForPapers-${abstract.callForPapers}`).click();
 
-  getTextArea("title").type(abstractExample.title);
-  getTextArea("abstract").type(abstractExample.abstract);
+  getTextArea("title").type(abstract.title);
+  getTextArea("abstract").type(abstract.abstract);
 
-  getAddItemButton("authors").click();
-  abstractExample.authors.forEach((author, index) => {
+  abstract.authors.forEach((author, index) => {
     if (author.primaryContact) {
       getCheckboxById("authors", "primaryContact", index).check();
     }
@@ -49,12 +48,15 @@ export const fillAbstractSubmissionForm = (abstractExample: Abstract) => {
     getInput("authors", "blueskyId", index).type(author.blueskyId);
     getInput("authors", "facebookId", index).type(author.facebookId);
     getInput("authors", "linkedinId", index).type(author.linkedinId);
+    if (index < abstract.authors.length - 1) {
+      getAddItemButton("authors").click();
+    }
   });
 
-  getSelect("languagePreference").select(abstractExample.languagePreference);
+  getSelect("languagePreference").select(abstract.languagePreference);
 
   getAddItemButton("datasets").click();
-  abstractExample.datasets.forEach((dataset, index) => {
+  abstract.datasets.forEach((dataset, index) => {
     getInput("datasets", "link", index).type(dataset.link);
     getTextAreaById("datasets", "description", index).type(dataset.description);
   });
